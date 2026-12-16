@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bordro Maliyet Hesaplayıcı</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  padding: 20px;
+}
+.card {
+  max-width: 400px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #0002;
+}
+h2 { color: #17365d; }
+label {
+  display: block;
+  margin-top: 15px;
+}
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+input { border: 1px solid #ccc; }
+button {
+  background: #17365d;
+  color: white;
+  border: none;
+  margin-top: 20px;
+  cursor: pointer;
+}
+#sonuc {
+  background: #e8f5e9;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 10px;
+  line-height: 1.8;
+}
+small { color: #666; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>Personel Maliyet Hesaplayıcı</h2>
+  <small>Sürüm 1.0</small>
+
+  <label>Brüt Ücret (TL)</label>
+  <input id="brut" type="number" min="0" value="50000">
+
+  <label>İşveren Prim Oranı (%)</label>
+  <input id="oran" type="number" min="0" step="0.01" value="23.75">
+
+  <label>Yan Hak Maliyeti (TL)</label>
+  <input id="yan" type="number" min="0" value="5000">
+
+  <button onclick="hesapla()">Hesapla</button>
+  <div id="sonuc">Sonuç burada gösterilecek.</div>
+  <p><small>Basitleştirilmiş örnek hesaplamadır.</small></p>
+</div>
+
+<script>
+function hesapla() {
+  const brut = Number(document.getElementById("brut").value);
+  const oran = Number(document.getElementById("oran").value);
+  const yan = Number(document.getElementById("yan").value);
+
+  if ([brut, oran, yan].some(x => !Number.isFinite(x) || x < 0)) {
+    document.getElementById("sonuc").textContent =
+      "Lütfen geçerli pozitif değerler giriniz.";
+    return;
+  }
+
+  const prim = brut * oran / 100;
+  const toplam = brut + prim + yan;
+  const tl = x => x.toLocaleString("tr-TR", {
+    style: "currency", currency: "TRY"
+  });
+
+  document.getElementById("sonuc").innerHTML =
+    "Brüt Ücret: " + tl(brut) + "<br>" +
+    "İşveren Primi: " + tl(prim) + "<br>" +
+    "Yan Haklar: " + tl(yan) + "<br>" +
+    "<strong>Toplam Maliyet: " + tl(toplam) + "</strong>";
+}
+</script>
+</body>
+</html>
